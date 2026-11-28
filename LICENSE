@@ -1,0 +1,8 @@
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+Workout Planner is distributed under GNU Affero General Public License v3.0 or later.
+Full license: https://www.gnu.org/licenses/agpl-3.0.html
+
+External resources retain their original licenses:
+- Free Exercise DB: Unlicense, https://github.com/yuhonas/free-exercise-db
+- wger muscle fixture: AGPL-3.0, https://github.com/wger-project/wger
