@@ -64,3 +64,30 @@ test("preferences enforce name and weekly target", () => {
     "Тест",
   );
 });
+
+test("equipment combines with other filters and distinguishes unspecified from bodyweight", () => {
+  const bodyweight = { ...exercise, equipment: "body only" };
+  const unknown = { ...exercise, id: "b", equipment: null };
+  const dumbbell = { ...exercise, id: "c", equipment: "dumbbell" };
+  const data = [bodyweight, unknown, dumbbell];
+  assert.deepEqual(
+    filterExercises(
+      data,
+      "squ",
+      "quadriceps",
+      "beginner",
+      "az",
+      "dumbbell",
+    ).map((e) => e.id),
+    ["c"],
+  );
+  assert.deepEqual(
+    filterExercises(data, "", "", "", "az", "__none").map((e) => e.id),
+    ["b"],
+  );
+  assert.deepEqual(
+    filterExercises(data, "", "", "", "az", "body only").map((e) => e.id),
+    ["a"],
+  );
+  assert.equal(filterExercises(data, "", "", "", "az").length, 3);
+});
