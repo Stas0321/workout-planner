@@ -1,0 +1,40 @@
+.muscles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  &__card {
+    padding: 26px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    &--selected {
+      outline: 2px solid var(--accent);
+    }
+    h2 {
+      font-size: 21px;
+      margin: 14px 0 8px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+    a,
+    span:last-child {
+      font-size: 12px;
+    }
+    a {
+      text-decoration: none;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .muscles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .muscles {
+    grid-template-columns: 1fr;
+  }
+}

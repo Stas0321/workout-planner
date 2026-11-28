@@ -1,0 +1,118 @@
+.layout {
+  &__header {
+    height: 88px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    padding: 0 max(24px, calc((100vw - 1180px) / 2));
+    nav {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      flex: 1;
+      a {
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 30px 0;
+        white-space: nowrap;
+        &.active {
+          color: var(--text);
+          border-bottom: 2px solid var(--accent);
+        }
+        small {
+          background: var(--accent-soft);
+          padding: 3px 6px;
+          border-radius: 5px;
+          margin-left: 3px;
+        }
+      }
+    }
+  }
+  &__brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    & > span:first-child {
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      margin-right: 10px;
+    }
+  }
+  &__brand-dot {
+    color: var(--accent);
+  }
+  &__tools {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    a,
+    button {
+      font-size: 22px;
+      background: none;
+      color: var(--text);
+      border: 0;
+      text-decoration: none;
+    }
+  }
+  &__main {
+    max-width: 1236px;
+    padding: 45px 28px 65px;
+    margin: auto;
+    min-height: calc(100vh - 180px);
+  }
+  &__footer {
+    border-top: 1px solid var(--border);
+    max-width: 1180px;
+    margin: auto;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 10px;
+    color: var(--muted);
+    a {
+      color: inherit;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .layout__header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 18px;
+  }
+  .layout__header nav {
+    order: 3;
+    width: 100%;
+    flex: auto;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .layout__header nav a {
+    padding: 10px 0;
+  }
+  .layout__tools {
+    margin-left: auto;
+  }
+  .layout__main {
+    padding: 28px 18px;
+  }
+  .layout__footer {
+    padding: 20px 18px;
+    flex-direction: column;
+  }
+}

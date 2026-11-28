@@ -1,0 +1,56 @@
+.catalog {
+  &__filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    label {
+      display: grid;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      flex: 1;
+      min-width: 140px;
+    }
+    input,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+  }
+  &__search {
+    flex: 2 !important;
+    min-width: 230px !important;
+  }
+  &__count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 12px;
+    color: var(--muted);
+    button {
+      background: none;
+      border: 0;
+      color: var(--accent);
+      font-size: 12px;
+    }
+  }
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+    font-size: 13px;
+  }
+}

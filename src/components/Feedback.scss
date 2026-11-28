@@ -1,0 +1,20 @@
+.feedback {
+  text-align: center;
+  padding: 64px 20px;
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  margin: 20px 0;
+  h2 {
+    font-size: 21px;
+    margin: 12px 0;
+  }
+  p {
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  &__symbol {
+    font-size: 32px;
+    color: var(--accent);
+  }
+}
