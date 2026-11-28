@@ -11,11 +11,19 @@ export default function Catalog() {
   const search = params.get("q") ?? "";
   const muscle = params.get("muscle") ?? "";
   const level = params.get("level") ?? "";
+  const equipment = params.get("equipment") ?? "";
   const sort = params.get("sort") ?? "az";
   const raw = Number(params.get("page"));
   const requested = Number.isSafeInteger(raw) && raw > 0 ? raw : 1;
   const data = query.data ?? [];
-  const filtered = filterExercises(data, search, muscle, level, sort);
+  const filtered = filterExercises(
+    data,
+    search,
+    muscle,
+    level,
+    sort,
+    equipment,
+  );
   const pages = Math.max(1, Math.ceil(filtered.length / 12));
   const page = Math.min(requested, pages);
   function change(key: string, value: string) {
@@ -70,6 +78,23 @@ export default function Catalog() {
                 {label(l)}
               </option>
             ))}
+          </select>
+        </label>
+        <label>
+          Обладнання
+          <select
+            aria-label="Обладнання"
+            value={equipment}
+            onChange={(e) => change("equipment", e.target.value)}
+          >
+            <option value="">Усе обладнання</option>
+            {[...new Set(data.map((e) => e.equipment ?? "__none"))]
+              .sort()
+              .map((value) => (
+                <option key={value} value={value}>
+                  {label(value)}
+                </option>
+              ))}
           </select>
         </label>
         <label>

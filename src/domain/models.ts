@@ -79,6 +79,11 @@ export const labels: Record<string, string> = {
   kettlebells: "Гирі",
   bands: "Еспандер",
   other: "Інше",
+  __none: "Не вказано",
+  "foam roll": "Масажний ролик",
+  "e-z curl bar": "EZ-гриф",
+  "exercise ball": "Фітбол",
+  "medicine ball": "Медбол",
   strength: "Сила",
   stretching: "Розтяжка",
   cardio: "Кардіо",
@@ -94,12 +99,14 @@ export function filterExercises(
   muscle: string,
   level: string,
   sort: string,
+  equipment = "",
 ) {
   const result = exercises.filter(
     (e) =>
       e.name.toLowerCase().includes(search.toLowerCase().trim()) &&
       (!muscle || e.primaryMuscles.includes(muscle)) &&
-      (!level || e.level === level),
+      (!level || e.level === level) &&
+      (!equipment || (e.equipment ?? "__none") === equipment),
   );
   return [...result].sort((a, b) =>
     sort === "za"
