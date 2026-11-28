@@ -1,9 +1,20 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { PlanDraft, PlanItem, Preferences } from "../domain/models.ts";
-import { planSchema, settingsSchema } from "../domain/models.ts";
+import type {
+  PlanDraft,
+  PlanItem,
+  Preferences,
+  Completion,
+} from "../domain/models.ts";
+import {
+  planSchema,
+  settingsSchema,
+  completionSchema,
+} from "../domain/models.ts";
 interface PlannerState {
   items: PlanItem[];
+  history: Completion[];
+  startNewCycle: () => void;
   preferences: Preferences;
   theme: "light" | "dark";
   add: (draft: PlanDraft) => void;
@@ -17,6 +28,7 @@ export const usePlannerStore = create<PlannerState>()(
   persist(
     (set) => ({
       items: [],
+      history: [],
       preferences: {
         name: "Спортсмен",
         goal: "Загальна форма",
@@ -48,10 +60,44 @@ export const usePlannerStore = create<PlannerState>()(
       remove: (id) =>
         set((s) => ({ items: s.items.filter((i) => i.id !== id) })),
       toggle: (id) =>
+        set((s) => {
+          const item = s.items.find((i) => i.id === id);
+          if (!item) return s;
+          if (item.completed)
+            return {
+              items: s.items.map((i) =>
+                i.id === id
+                  ? { ...i, completed: false, completionId: undefined }
+                  : i,
+              ),
+              history: s.history.filter(
+                (event) => event.id !== item.completionId,
+              ),
+            };
+          const event: Completion = {
+            id: crypto.randomUUID(),
+            planItemId: item.id,
+            exerciseName: item.exerciseName,
+            sets: item.sets,
+            reps: item.reps,
+            completedAt: new Date().toISOString(),
+          };
+          return {
+            items: s.items.map((i) =>
+              i.id === id
+                ? { ...i, completed: true, completionId: event.id }
+                : i,
+            ),
+            history: [event, ...s.history],
+          };
+        }),
+      startNewCycle: () =>
         set((s) => ({
-          items: s.items.map((i) =>
-            i.id === id ? { ...i, completed: !i.completed } : i,
-          ),
+          items: s.items.map((i) => ({
+            ...i,
+            completed: false,
+            completionId: undefined,
+          })),
         })),
       setPreferences: (preferences) =>
         set({ preferences: settingsSchema.parse(preferences) }),
@@ -63,6 +109,7 @@ export const usePlannerStore = create<PlannerState>()(
       version: 1,
       partialize: (s) => ({
         items: s.items,
+        history: s.history,
         preferences: s.preferences,
         theme: s.theme,
       }),
@@ -80,6 +127,11 @@ export const usePlannerStore = create<PlannerState>()(
         return {
           ...current,
           items,
+          history: Array.isArray(s.history)
+            ? s.history.filter(
+                (event) => completionSchema.safeParse(event).success,
+              )
+            : [],
           preferences: settingsSchema.safeParse(s.preferences).success
             ? s.preferences!
             : current.preferences,

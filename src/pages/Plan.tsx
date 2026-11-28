@@ -1,3 +1,4 @@
+import { TrainingHistory } from "../components/TrainingHistory";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useMutation } from "@tanstack/react-query";
@@ -14,15 +15,22 @@ export default function Plan() {
   const remove = usePlannerStore((s) => s.remove);
   const [editing, setEditing] = useState<PlanItem | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const startNewCycle = usePlannerStore((s) => s.startNewCycle);
+  const [confirmCycle, setConfirmCycle] = useState(false);
   const [notice, setNotice] = useState("");
   const mutation = useMutation({
-    mutationFn: async (action: { type: "toggle" | "remove"; id: string }) => {
+    mutationFn: async (action: {
+      type: "toggle" | "remove" | "cycle";
+      id: string;
+    }) => {
       await Promise.resolve();
       if (action.type === "toggle") toggle(action.id);
-      else remove(action.id);
+      else if (action.type === "remove") remove(action.id);
+      else startNewCycle();
     },
     onSuccess: (_, action) => {
       setDeleting(null);
+      setConfirmCycle(false);
       setNotice(
         action.type === "remove"
           ? "Вправу видалено з плану."
@@ -149,6 +157,33 @@ export default function Plan() {
           );
         })
       )}
+      {!!items.some((item) => item.completed) && (
+        <button
+          className="button button--quiet"
+          onClick={() => setConfirmCycle(true)}
+        >
+          Почати новий цикл
+        </button>
+      )}
+      {confirmCycle && (
+        <div className="plan__confirm" role="group" aria-label="Новий цикл">
+          <p>Скинути відмітки виконання? План та історія залишаться.</p>
+          <button
+            className="button"
+            disabled={mutation.isPending}
+            onClick={() => mutation.mutate({ type: "cycle", id: "" })}
+          >
+            Підтвердити новий цикл
+          </button>
+          <button
+            className="button button--quiet"
+            onClick={() => setConfirmCycle(false)}
+          >
+            Скасувати
+          </button>
+        </div>
+      )}
+      <TrainingHistory />
       {editing && (
         <PlanDialog
           item={editing}

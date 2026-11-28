@@ -39,6 +39,7 @@ export type PlanDraft = z.infer<typeof planSchema>;
 export type PlanItem = PlanDraft & {
   id: string;
   completed: boolean;
+  completionId?: string;
   createdAt: string;
 };
 export const settingsSchema = z.object({
@@ -110,3 +111,13 @@ export function filterExercises(
         : a.name.localeCompare(b.name),
   );
 }
+
+export const completionSchema = z.object({
+  id: z.string(),
+  planItemId: z.string(),
+  exerciseName: z.string(),
+  sets: z.number().int().positive(),
+  reps: z.number().int().positive(),
+  completedAt: z.iso.datetime(),
+});
+export type Completion = z.infer<typeof completionSchema>;
