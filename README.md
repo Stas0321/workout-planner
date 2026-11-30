@@ -15,7 +15,6 @@ npm ci
 npm run dev
 ```
 
-Відкрийте адресу Vite з термінала; базовий шлях — `/workout-planner/`. Команди перевірки: `npm run lint`, `npm test`, `npm run build`. Production-перегляд: `npm run preview`.
 
 ## Можливості
 
@@ -46,4 +45,3 @@ HashRouter забезпечує пряме відкриття та reload мар
 
 ## Публікація
 
-GitHub Actions перевіряє ESLint, тести та production-build і публікує `dist` на GitHub Pages. Налаштування Pages: Source → GitHub Actions. Залежності зафіксовані в package-lock.json. У репозиторії немає секретів.
